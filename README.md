@@ -7,6 +7,7 @@ Tested on VCF 9.1.1 with an NSX VPC Supervisor, Avi, and VKS.
 ## Changelog
 
 * **2026-12-07**
+  * Post 2: Avi credentials are `yaml/avi-secret.yaml`. Fill in a copy named `*-secret.local.yaml` and keep that copy out of git.
   * Initial scaffold: posts 1–3, with placeholders for the upgrade and VCF Operations posts
 
 ## Bill of materials
@@ -34,16 +35,16 @@ Versions below are the ones the posts ran. Post 4 will move the guest clusters f
 
 ## Prerequisites
 
-You need a vSphere Namespace on that Supervisor, with edit permission, at least one VM class, a storage class that has quota, and a content library of VKS node images. kubectl and the kubectl vsphere plugin come from the Supervisor landing page. Post 1's second build needs Terraform 1.6 or newer. Posts 2 and 3 need an Avi controller, a CA file for it, and an account that can create virtual services.
+You need a vSphere Namespace on that Supervisor, with edit permission, at least one VM class, a storage class that has quota, and a content library of VKS node images. kubectl and the kubectl vsphere plugin come from the Supervisor landing page. Post 1's second build needs Terraform 1.6 or newer. Posts 2 and 3 need an Avi controller and an account that can create virtual services. The post 2 Secret can leave `certificateAuthorityData` empty, or hold the controller CA PEM.
 
-Keep passwords in an env file you source into the shell. Each post's "What You'll Need" section has the lab-specific checklist. This README stays at the versions and the folders.
+The vSphere password stays in an env file you source into the shell. The Avi username and password go in a local copy of the post 2 Secret. Each post's "What You'll Need" section has the lab-specific checklist. This README stays at the versions and the folders.
 
 ## Posts
 
 | Post | Title | Folder | What is here |
 | --- | --- | --- | --- |
 | 1 | [Same Cluster, Two Recipes](https://jonschulz.com/2026/11/05/same-cluster-two-recipes-your-first-nsx-integrated-vks-cluster-with-cluster-api-yaml-and-terraform/) | [`post-01-first-vks`](post-01-first-vks/) | `yaml/`: Antrea AddonConfig and the vks-blog-01 Cluster. `terraform/`: provider, variables, `antrea.tf`, `cluster.tf`, outputs for vks-blog-02. `output/`: discovery, apply timings, and the NSX check. |
-| 2 | Who Owns This VIP? Two AKOs and a Class Pin for VKS Services | [`post-02-avi-ako`](post-02-avi-ako/) | `scripts/make-avi-secret.sh`, which reads `AVI_USER` and `AVI_PASS` from the environment and prints a Secret for `kubectl`. URL: TODO |
+| 2 | Who Owns This VIP? Two AKOs and a Class Pin for VKS Services | [`post-02-avi-ako`](post-02-avi-ako/) | `yaml/avi-secret.yaml`, a Secret with placeholders for the Avi username, password, and controller CA. URL: TODO |
 | 3 | The Crash Loop That Wasn't Storage: Installing AKO and Testing the VIP | [`post-03-avi-ako-install`](post-03-avi-ako-install/) | `yaml/`: AKO AddonConfig and AddonInstall, log-reader pod, nginx-app, and the avi-lb Service. `output/`: install timings, AKO logs, curl, and Avi/NSX excerpts. URL: TODO |
 | 4 | One Hop, No Drop | [`post-04-upgrade`](post-04-upgrade/) | Coming soon. Upgrade vks-blog-01 and vks-blog-02 from v1.35.2 to v1.35.8. |
 | 5 | VCF Operations dashboards | [`post-05-vcf-ops`](post-05-vcf-ops/) | Coming soon. |
@@ -60,10 +61,10 @@ Copy a post's folder, then replace the generic values with yours. The files use 
 * VPC path `vks-ns-01_xxxxx`
 * Control-plane VIP `10.0.20.11:6443`, demo VIP `10.0.20.13`, node addresses `172.16.0.35` and `172.16.0.36`
 * Guest networks from post 1: pod CIDR `192.168.0.0/16`, service CIDR `10.96.0.0/12`
-* Identifiers left as `<sup-prefix>`, `<sha1>`, `<project-id>`, and `<cluster>` where the posts scrub them
+* Identifiers left as `<sup-prefix>`, `<sha1>`, `<project-id>`, `<cluster>`, `<avi-username>`, and `<avi-password>`
 
-`KUBECTL_VSPHERE_PASSWORD`, `AVI_USER`, and `AVI_PASS` come from the environment. `make-avi-secret.sh` prints a Secret to stdout so you can pipe it to `kubectl create -f -`. Leave the Avi CA on the jump box.
+`KUBECTL_VSPHERE_PASSWORD` comes from the environment. For the Avi Secret, copy `post-02-avi-ako/yaml/avi-secret.yaml` to a name like `avi-secret.local.yaml`, fill in the username and password, and apply that copy on the Supervisor context. `.gitignore` ignores `*-secret.local.yaml`. `stringData` is plain text, so the values do not need base64 encoding. An empty `certificateAuthorityData` skips CA verification of the Avi controller. Paste the controller CA PEM into that field when you want AKO to verify it.
 
 Sample files under `output/` are trimmed excerpts from the posts, with the same placeholders. They record one lab run.
 
-Kubeconfigs, env files, CA material, tokens, and Terraform state stay out of git. `.gitignore` covers them. This repo has the manifests, Terraform, and the Avi secret script the posts show.
+Kubeconfigs, env files, filled-in Avi Secrets (`*-secret.local.yaml`), CA files, tokens, and Terraform state stay out of git. `.gitignore` covers them.

@@ -10,12 +10,15 @@ kubeconfig.*
 *.kubeconfig
 .kube/
 
-# env files (KUBECTL_VSPHERE_PASSWORD, AVI_PASS, and similar)
+# env files (KUBECTL_VSPHERE_PASSWORD and similar)
 .env
 .env.*
 *.env
 env.sh
 env.local
 
-# Avi controller CA. make-avi-secret.sh reads a PEM path; do not commit it.
+# Filled-in Avi Secret copies. The committed manifest keeps placeholders.
+*-secret.local.yaml
+
+# Certificate files. Paste a controller CA into the local Secret instead of committing a PEM.
 *.pem

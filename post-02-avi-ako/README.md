@@ -31,17 +31,18 @@ The rest of Application-Admin (WAF, GSLB, alerts, and the rest) was unused in th
 
 ## Run order
 
-`scripts/make-avi-secret.sh` reads `AVI_USER` and `AVI_PASS` from the environment, reads the controller CA from the path you pass, and prints a Secret manifest on stdout. Pipe that stdout into `kubectl create -f -` on the Supervisor context. Keep the manifest off disk.
+`yaml/avi-secret.yaml` is the Supervisor Secret for AKO. The fields under `stringData` are plain text. Kubernetes base64-encodes them when it stores the Secret, so you leave the username, password, and CA as you typed them.
 
-Set `AVI_USER` and `AVI_PASS` first, from a local env file that stays off git. `jq` has to be on the path. The CA file stays on the jump box.
+Copy the file, fill in `<avi-username>` and `<avi-password>`, and apply that copy on the Supervisor context. Save the filled-in copy as `avi-secret.local.yaml` (any name matching `*-secret.local.yaml`). That pattern is in the repo `.gitignore`. Delete the filled-in copy when you are done, or leave it only under that name.
 
 ```bash
-export AVI_USER=svc-ako-example
-: "${AVI_PASS:?set AVI_PASS in the environment}"
+cp yaml/avi-secret.yaml avi-secret.local.yaml
+# Edit avi-secret.local.yaml: username, password, and optionally the CA.
 
 kubectl config use-context vks-ns-01
-./scripts/make-avi-secret.sh vks-blog-01 vks-ns-01 /path/to/avi-ca.pem \
-  | kubectl create -f -
+kubectl apply -f avi-secret.local.yaml
 ```
 
-That creates Secret `vks-blog-01-avi-secret` in namespace `vks-ns-01`. Run this from `post-02-avi-ako/`, or pass the path to the script.
+`certificateAuthorityData: ""` skips CA verification of the Avi controller. Paste the controller CA PEM into that field when you want AKO to verify the controller certificate. A multi-line PEM belongs in a literal block (`|`) under `certificateAuthorityData`.
+
+That creates Secret `vks-blog-01-avi-secret` in namespace `vks-ns-01`. Run the commands from `post-02-avi-ako/`.
