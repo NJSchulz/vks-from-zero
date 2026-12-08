@@ -1,0 +1,6 @@
+# Post 1, Step 5. Three Ready nodes on v1.35.2+vmware.1. Node suffixes scrubbed in the post.
+
+NAME                                         STATUS  ROLES          VERSION           OS-IMAGE                KERNEL-VERSION  CONTAINER-RUNTIME
+vks-blog-01-xxxxx-xxxxx                      Ready   control-plane  v1.35.2+vmware.1  VMware Photon OS/Linux  6.1.164-2.ph5   containerd://2.2.1+vmware.2-fips
+vks-blog-01-node-pool-01-xxxxx-xxxxx-xxxxx   Ready   <none>         v1.35.2+vmware.1  VMware Photon OS/Linux  6.1.164-2.ph5   containerd://2.2.1+vmware.2-fips
+vks-blog-01-node-pool-01-xxxxx-xxxxx-xxxxx   Ready   <none>         v1.35.2+vmware.1  VMware Photon OS/Linux  6.1.164-2.ph5   containerd://2.2.1+vmware.2-fips

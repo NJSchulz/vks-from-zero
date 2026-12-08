@@ -1,0 +1,20 @@
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonConfig
+metadata:
+  name: vks-blog-01-ako
+  namespace: vks-ns-01
+spec:
+  values:
+    AKOSettings:
+      clusterName: vks-blog-01
+      crdStorageClassName: vks-storage-policy-latebinding
+      vpcMode: true
+    ControllerSettings:
+      cloudName: Cloud-nsx-example
+      controllerHost: 10.0.0.50
+      tenantName: admin
+    NetworkSettings:
+      nsxtT1LR: /orgs/default/projects/default/vpcs/vks-ns-01_xxxxx
+    StorageSettings:
+      crdStorageClassName: vks-storage-policy-latebinding
+      logStorageClassName: vks-storage-policy

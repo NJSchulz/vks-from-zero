@@ -1,0 +1,4 @@
+# Post 3, Step 5. External IP about 1 second after the Service apply. Shown at 8s in the post.
+
+NAME             TYPE           CLUSTER-IP       EXTERNAL-IP     PORT(S)        AGE   SELECTOR
+service/avi-lb   LoadBalancer   10.103.213.248   10.0.20.13   80:31013/TCP   8s    app=nginx

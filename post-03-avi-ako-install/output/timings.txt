@@ -1,0 +1,7 @@
+# Post 3, Step 2. First install, the crash-looping run. T0 is the apply. ac=AddonConfig Ready, ca=cluster addon, pkgi=PackageInstall.
+
+T0=2026-11-05T00:57:17Z
+00:57:29Z +11s ac=True ca=False pkgi=[10s Reconciling] pods=[]
+00:58:11Z +54s ac=True ca=False pkgi=[53s Reconciling] pods=[ako-0:2/2:Running ako-crd-operator-cc5d6558d-djvbv:0/1:Running ]
+00:58:18Z +60s ca=False pkgi=[Reconciling 60s] pods=[ako-0:0/2:CrashLoopBackOff:2 ako-crd-operator-cc5d6558d-djvbv:1/1:Running:0 ]
+00:59:00Z +102s ca=True pkgi=[succeeded 102s] pods=[ako-0:0/2:CrashLoopBackOff:6 ako-crd-operator-cc5d6558d-djvbv:1/1:Running:0 ]

@@ -1,0 +1,21 @@
+# Terraform local cache, state, and plans
+.terraform/
+*.tfstate*
+crash.log
+tfplan*
+
+# kubeconfig written by kubectl vsphere login
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+.kube/
+
+# env files (KUBECTL_VSPHERE_PASSWORD, AVI_PASS, and similar)
+.env
+.env.*
+*.env
+env.sh
+env.local
+
+# Avi controller CA. make-avi-secret.sh reads a PEM path; do not commit it.
+*.pem

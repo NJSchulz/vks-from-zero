@@ -1,0 +1,6 @@
+# Post 1, first build, before the NSX integration. wait_for asked for Available. v1beta1 reports Ready, ControlPlaneReady, InfrastructureReady, and WorkersReady at the top level; Available is under status.v1beta2. The corrected cluster.tf waits on Ready.
+
+kubectl_manifest.vks_cluster: Creating...
+kubectl_manifest.vks_cluster: Still creating... [29m50s elapsed]
+Error: kubectl_manifest Create: apply failed
+vks-blog-02 failed to wait for resource

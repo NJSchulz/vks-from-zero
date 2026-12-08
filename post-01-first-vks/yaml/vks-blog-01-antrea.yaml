@@ -1,0 +1,11 @@
+# Must exist BEFORE the Cluster: the addon controller adopts an AddonConfig
+# named <cluster>-antrea instead of creating a default one.
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonConfig
+metadata:
+  name: vks-blog-01-antrea
+  namespace: vks-ns-01
+spec:
+  values:
+    antreaNSX:
+      enable: true

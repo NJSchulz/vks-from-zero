@@ -1,0 +1,5 @@
+# Post 1, Step 2. READY=Unknown is expected before the Cluster exists.
+
+kubectl get addonconfig vks-blog-01-antrea -n vks-ns-01
+# NAME                 ADDONCONFIGDEFINITION   CLUSTER   READY     AGE
+# vks-blog-01-antrea                                     Unknown   2s     <- expected: no cluster yet

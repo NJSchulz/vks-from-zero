@@ -1,0 +1,7 @@
+# Post 3, Step 5. Avi and NSX results. Virtual service and pool identifiers are <sha1>, matching the placeholder the post already uses on the pool and NSX lines.
+
+Avi VS        vks-blog-01--<sha1>   OPER_UP   VIP 10.0.20.13:80   SE group Default-Group   cloud Cloud-nsx-example   tenant admin
+Pool          vks-blog-01--<sha1>   172.16.0.35:61001 and 172.16.0.36:61001 (Antrea NodePortLocal)
+NSX route     vcf-vks-blog-01--<sha1>-0-32   /32 for 10.0.20.13   next hop on the SE data interface
+NSX           VpcIpAddressAllocation for the VIP, from the VPC external IP block
+NSX inventory ContainerApplication avi-lb   UP   origin LoadBalancer   project blog-demo   vks-blog-01 Antrea container cluster

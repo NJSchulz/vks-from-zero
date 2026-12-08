@@ -1,0 +1,5 @@
+# Post 3. Newest log after the role reads were added and ako-0 was restarted. AKO 2.1.4.
+
+2026-11-05T01:22:37.095Z	INFO	ako-main/main.go:81	AKO is running with version: v2.1.4
+2026-11-05T01:22:39.263Z	INFO	k8s/ako_init.go:299	avi k8s configmap created
+2026-11-05T01:22:39.359Z	INFO	k8s/ako_init.go:377	Caches synced
