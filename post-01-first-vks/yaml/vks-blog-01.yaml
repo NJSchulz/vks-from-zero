@@ -1,0 +1,43 @@
+apiVersion: cluster.x-k8s.io/v1beta1
+kind: Cluster
+metadata:
+  name: vks-blog-01
+  namespace: vks-ns-01
+  labels:
+    blog: first-vks
+spec:
+  clusterNetwork:
+    pods:
+      cidrBlocks: ["192.168.0.0/16"]
+    services:
+      cidrBlocks: ["10.96.0.0/12"]
+    serviceDomain: cluster.local
+  topology:
+    class: builtin-generic-v3.6.0
+    classNamespace: vmware-system-vks-public   # the ClusterClass lives outside your namespace
+    version: v1.35.2+vmware.1-vkr.3              # stored as v1.35.2+vmware.1
+    controlPlane:
+      replicas: 1
+      metadata:
+        annotations:
+          run.tanzu.vmware.com/resolve-os-image: os-name=photon
+    workers:
+      machineDeployments:
+      - class: node-pool
+        name: node-pool-01
+        replicas: 2
+        metadata:
+          annotations:
+            run.tanzu.vmware.com/resolve-os-image: os-name=photon
+    variables:
+    - name: vmClass
+      value: best-effort-small
+    - name: storageClass
+      value: vks-storage-policy-latebinding
+    - name: vsphereOptions
+      value:
+        persistentVolumes:
+          availableStorageClasses:
+          - vks-storage-policy
+          - vks-storage-policy-latebinding
+          defaultStorageClass: vks-storage-policy

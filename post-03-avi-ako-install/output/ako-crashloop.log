@@ -1,0 +1,5 @@
+# Post 3. Trimmed ako log from the crash loop. The role could not read System Configuration or Tenant.
+
+2026-11-05T01:03:57.108Z	WARN	lib/avi_api.go:93	msg: Unable to fetch data from uri /api/systemconfiguration Encountered an error on GET request to URL https://10.0.0.50//api/systemconfiguration: HTTP code: 403; error from Controller: map[error:User 'svc-ako-example' is not authorized to read on resource System Configuration in tenant admin]
+2026-11-05T01:03:57.337Z	ERROR	k8s/ako_init.go:278	Error while validating input: get uri /api/tenant/?include_name&name=admin returned err Encountered an error on GET request to URL https://10.0.0.50//api/tenant/?include_name=&name=admin: HTTP code: 403; error from Controller: map[error:User 'svc-ako-example' is not authorized to read on resource Tenant in tenant admin]
+2026-11-05T01:03:57.337Z	ERROR	ako-main/main.go:331	Handle configmap error during reboot, shutting down AKO. Error is: sync is disabled because of configmap unavailability during bootup

@@ -1,0 +1,11 @@
+# Post 1, Step 5. Guest Antrea check and the NSX container-clusters list.
+
+vmware-system-antrea   interworking-xxxxxxxxxx-xxxxx   4/4  Running  4 (2m37s ago)
+vmware-system-antrea   register-xxxxxxxxxx-xxxxx       1/1  Running  0
+kube-system            antrea-agent-xxxxx (x3)         2/2  Running  0
+kube-system            antrea-controller-xxxxx         1/1  Running  0
+vmware-system-tkg      vks-blog-01-antrea   antrea.tanzu.vmware.com  2.5.1+vmware.2-tkg.1  Reconcile succeeded
+true                    <- antrea_nsx.enable (note: the rendered key is antrea_nsx, not antreaNSX)
+
+<project-id>-vks-ns-01-vks-blog-01-antrea   WorkloadCluster   vSphere
+<project-id>-vks-ns-01-vks-blog-02-antrea   WorkloadCluster   vSphere

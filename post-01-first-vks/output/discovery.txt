@@ -1,0 +1,11 @@
+# Post 1, Step 1. Kubernetes releases and ClusterClasses.
+
+kubectl get kr  (READY=True, trimmed)
+v1.32.x ... v1.33.x ... v1.34.1/2/8/9/11
+v1.35.2+vmware.1-vkr.3   <- used here
+v1.35.5, v1.35.6, v1.35.8
+(not ready: v1.35.0 deactivated by v1.35.2; v1.36.x / v1.37.x incompatible with this Supervisor)
+
+kubectl get clusterclass -A
+vmware-system-vks-public   builtin-generic-v3.1.0 ... v3.6.0
+vks-ns-01                  builtin-generic-v3.1.0 ... v3.3.0   <- older copies in the namespace

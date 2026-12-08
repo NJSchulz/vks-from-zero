@@ -1,0 +1,24 @@
+# Terraform local cache, state, and plans
+.terraform/
+*.tfstate*
+crash.log
+tfplan*
+
+# kubeconfig written by kubectl vsphere login
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+.kube/
+
+# env files (KUBECTL_VSPHERE_PASSWORD and similar)
+.env
+.env.*
+*.env
+env.sh
+env.local
+
+# Filled-in Avi Secret copies. The committed manifest keeps placeholders.
+*-secret.local.yaml
+
+# Certificate files. Paste a controller CA into the local Secret instead of committing a PEM.
+*.pem

@@ -1,0 +1,16 @@
+# Selects only vks-blog-01 (a pre-existing ako-installer in the namespace may target other clusters).
+apiVersion: addons.kubernetes.vmware.com/v1alpha1
+kind: AddonInstall
+metadata:
+  name: vks-blog-01-ako-installer
+  namespace: vks-ns-01
+  labels:
+    app.kubernetes.io/name: ako
+spec:
+  addonRef:
+    name: ako
+  clusters:
+  - selector:
+      matchLabels:
+        cluster.x-k8s.io/cluster-name: vks-blog-01
+  paused: false

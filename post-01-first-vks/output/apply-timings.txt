@@ -1,0 +1,22 @@
+# Post 1, Steps 4 and 8. Times are minutes:seconds from each apply.
+
+vks-blog-01 (YAML), from the apply
+1:52    Control plane VM powered on, after one automatic placement retry
+14:18   VM disk promotion finished, VMware Tools running, IP reported
+14:49   ControlPlaneInitialized=True, and the workers start provisioning
+18:48-18:53  vks-blog-01-antrea adopted and valid, NSX registration created
+23:50   Available=True and WorkersAvailable=True
+28:43   AddonsReconciled=True
+
+vks-blog-02 (Terraform)
+terraform apply start 23:59:30 UTC
+kubectl_manifest.vks_cluster: Creating...
+kubectl_manifest.vks_cluster: Creation complete after 14m32s [id=/apis/cluster.x-k8s.io/v1beta1/namespaces/vks-ns-01/clusters/vks-blog-02]
+Apply complete!
+terraform apply returned 00:14:04 UTC  -> 874 s (14:34) after start
+
+14:33   ControlPlaneInitialized=True, which is the v1beta1 Ready=True Terraform waits for
+14:34   terraform apply returned
+~19:04  vks-blog-02-antrea adopted, NSX cluster control plane created
+21:41   Available=True
+29:12   AddonsReconciled=True

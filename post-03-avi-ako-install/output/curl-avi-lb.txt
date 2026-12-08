@@ -1,0 +1,10 @@
+# Post 3, Step 5. HTTP 200 about 8 seconds after the apply. Page trimmed to the title.
+
+$ curl -sS -i http://10.0.20.13/
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Content-Type: text/html
+Content-Length: 615
+Connection: keep-alive
+
+<title>Welcome to nginx!</title>
