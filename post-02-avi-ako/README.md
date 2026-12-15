@@ -1,6 +1,6 @@
-# Post 2: Who Owns This VIP?
+# Post 2: Pin It to Win It
 
-Avi account prep for **Who Owns This VIP? Two AKOs and a Class Pin for VKS Services**. The post is still a draft. URL: TODO.
+Avi account prep for [Pin It to Win It: Load Balancer Classes and Avi Prep for VKS](https://jonschulz.com/2026/12/08/pin-it-to-win-it-load-balancer-classes-and-avi-prep-for-vks/).
 
 This folder is the Supervisor Secret for the in-cluster AKO. The AddonConfig, the install, and the VIP test are in [`post-03-avi-ako-install`](../post-03-avi-ako-install/).
 
@@ -8,7 +8,7 @@ This folder is the Supervisor Secret for the in-cluster AKO. The AddonConfig, th
 
 Both talk to the same Avi controller (`avi.example.com`, `10.0.0.50`, cloud `Cloud-nsx-example`, API 32.1.1).
 
-* The Supervisor AKO already owns the cluster's control-plane VIP. On these placeholders that is `10.0.20.11:6443`, Supervisor Service `vks-blog-01`, virtual service `<sup-prefix>--vks-ns-01-vks-blog-01`. A plain guest Service with no class lands beside it as `<sup-prefix>--vks-ns-01-vks-blog-01-<sha1>`. Leave those objects alone from the guest.
+* The Supervisor AKO already owns the cluster's control-plane VIP. On these placeholders that is `10.0.20.11:6443`, Supervisor Service `vks-blog-01`, virtual service `ako-gw-<id>--<namespace>-vks-blog-01…` on port 6443. A plain guest Service with no class lands beside it as `<sup-prefix>--vks-ns-01-vks-blog-01-<sha1>`. Leave those objects alone from the guest.
 * The in-cluster AKO (next post) handles Services with `loadBalancerClass: ako.vmware.com/avi-lb`. Its virtual services are named `<cluster>--<sha1>`, and pool members are node IPs on Antrea NodePortLocal ports. `defaultLBController` stays at its default `"false"`. The post did not test `"true"`.
 
 ## Avi account
