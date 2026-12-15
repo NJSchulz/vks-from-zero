@@ -1,6 +1,6 @@
 # Post 3: The Crash Loop That Wasn't Storage
 
-Install and VIP test for **The Crash Loop That Wasn't Storage: Installing AKO and Testing the VIP**. The post is still a draft. URL: TODO.
+Install and VIP test for [The Crash Loop That Wasn't Storage: Installing AKO and Testing the VIP](https://jonschulz.com/2026/12/15/the-crash-loop-that-wasnt-storage-installing-ako-and-testing-the-vip/).
 
 Post 2 has already put Secret `vks-blog-01-avi-secret` in the Supervisor namespace. Commands below run from this folder unless a block says otherwise.
 
