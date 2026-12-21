@@ -6,6 +6,8 @@ Tested on VCF 9.1.1 with an NSX VPC Supervisor, Avi, and VKS.
 
 ## Changelog
 
+* **2026-12-21**
+  * Post 4: `post-04-upgrade/` has the vks-blog-01 Cluster YAML and the Terraform `variables.tf`, both bumped to v1.35.8, plus sample probe, timeline, Avi/NSX, and package output
 * **2026-12-07**
   * Post 2: Avi credentials are `yaml/avi-secret.yaml`. Fill in a copy named `*-secret.local.yaml` and keep that copy out of git.
   * Initial scaffold: posts 1–3, with placeholders for the upgrade and VCF Operations posts
@@ -46,7 +48,7 @@ The vSphere password stays in an env file you source into the shell. The Avi use
 | 1 | [Same Cluster, Two Recipes](https://jonschulz.com/2026/11/05/same-cluster-two-recipes-your-first-nsx-integrated-vks-cluster-with-cluster-api-yaml-and-terraform/) | [`post-01-first-vks`](post-01-first-vks/) | `yaml/`: Antrea AddonConfig and the vks-blog-01 Cluster. `terraform/`: provider, variables, `antrea.tf`, `cluster.tf`, outputs for vks-blog-02. `output/`: discovery, apply timings, and the NSX check. |
 | 2 | [Pin It to Win It: Load Balancer Classes and Avi Prep for VKS](https://jonschulz.com/2026/12/08/pin-it-to-win-it-load-balancer-classes-and-avi-prep-for-vks/) | [`post-02-avi-ako`](post-02-avi-ako/) | `yaml/avi-secret.yaml`, a Secret with placeholders for the Avi username, password, and controller CA. |
 | 3 | [The Crash Loop That Wasn't Storage: Installing AKO and Testing the VIP](https://jonschulz.com/2026/12/15/the-crash-loop-that-wasnt-storage-installing-ako-and-testing-the-vip/) | [`post-03-avi-ako-install`](post-03-avi-ako-install/) | `yaml/`: AKO AddonConfig and AddonInstall, log-reader pod, nginx-app, and the avi-lb Service. `output/`: install timings, AKO logs, curl, and Avi/NSX excerpts. |
-| 4 | One Hop, No Drop | [`post-04-upgrade`](post-04-upgrade/) | Coming soon. Upgrade vks-blog-01 and vks-blog-02 from v1.35.2 to v1.35.8. |
+| 4 | One Hop, No Drop | [`post-04-upgrade`](post-04-upgrade/) | `yaml/vks-blog-01.yaml`: the post 1 Cluster with the version bumped to v1.35.8. `terraform/variables.tf`: post 1 variables with `k8s_version` bumped to v1.35.8. `output/`: probe summary, rollout timelines, Avi/NSX before and after, and the package diff. |
 | 5 | VCF Operations dashboards | [`post-05-vcf-ops`](post-05-vcf-ops/) | Coming soon. |
 
 ## Scrubbing and how to use

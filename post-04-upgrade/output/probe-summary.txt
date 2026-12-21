@@ -1,0 +1,21 @@
+# Post 4, The Scoreboard. Probe results from one lab run.
+# A probe on the jump box ran curl --max-time 2 against three targets every 2 seconds.
+
+Targets:
+  http://10.0.20.13/                   # avi-lb VIP (in-cluster AKO)
+  https://10.0.20.11:6443/healthz      # vks-blog-01 control-plane VIP (Supervisor AKO)
+  https://10.0.20.12:6443/healthz      # vks-blog-02 control-plane VIP (Supervisor AKO)
+
+avi-lb VIP (10.0.20.13:80)
+  vks-blog-01 upgrade:  0 failures, 670 requests
+  vks-blog-02 upgrade:  0 failures, 630 requests
+  worst-case response:  1.07 s
+
+vks-blog-01 control-plane VIP (10.0.20.11:6443)
+  own upgrade:          2 misses out of 658
+                        1 x HTTP 500 during the control-plane swap (next probe 2 s later was 200)
+                        1 x 2 s timeout, also seen on vks-blog-02's control-plane VIP at the same
+                            second while that cluster was not being upgraded
+
+vks-blog-02 control-plane VIP (10.0.20.12:6443)
+  own upgrade:          0 failures out of 620
