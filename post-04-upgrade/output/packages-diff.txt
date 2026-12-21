@@ -1,0 +1,17 @@
+# Post 4, What Changed Inside the Cluster. PackageInstall versions, v1.35.2 to v1.35.8.
+# Both clusters landed on the same versions. Suffixes such as -tkg.1 are dropped, matching the post.
+
+antrea                       2.5.1+vmware.2  -> 2.5.3+vmware.1
+vsphere-cpi                  1.35.0+vmware.1 -> 1.35.1+vmware.2
+vsphere-pv-csi               3.7.0+vmware.2  -> 3.7.0+vmware.5
+pinniped                     0.42.0+vmware.4 -> 0.47.0+vmware.5
+guest-cluster-auth-service   1.4.6+vmware.1  -> 1.4.8+vmware.1
+secretgen-controller         0.20.1+vmware.1 -> 0.21.1+vmware.4
+gateway-api                  1.4.0+vmware.2  -> 1.4.0+vmware.4
+metrics-server               0.8.1+vmware.1  -> 0.8.1+vmware.3
+vks-static-resources         v1.35.2         -> v1.35.8          (a ClusterAddon, checked on vks-blog-01)
+
+Unchanged: prometheus, telegraf, and AKO (2.1.4+vmware.1-vks.1, a user addon, not part of the KR).
+
+All three nodes on each cluster ended on v1.35.8+vmware.2.
+UpdatesAvailable went False (AlreadyUpToDate) on both clusters.

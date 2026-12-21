@@ -1,0 +1,24 @@
+# Post 4, Same VIP, New Pool Members. Read-only Avi and NSX snapshot of vks-blog-01.
+# Supervisor prefix shown as <sup-prefix> and VS/pool hashes as <sha1>, matching the post.
+
+== Before ==
+POOL  <sup-prefix>--vks-ns-01-vks-blog-01-vks-blog-01-TCP--6443  ['172.16.0.34:6443']
+POOL  vks-blog-01--<sha1>  ['172.16.0.35:61001', '172.16.0.36:61001']
+VS    <sup-prefix>--vks-ns-01-vks-blog-01  OPER_UP  ['10.0.20.11']  [6443]
+VS    vks-blog-01--<sha1>  OPER_UP  ['10.0.20.13']  [80]
+ROUTE vcf-<sup-prefix>--vks-ns-01-vks-blog-01-0-32  10.0.20.11/32
+ROUTE vcf-vks-blog-01--<sha1>-0-32  10.0.20.13/32
+CA    avi-lb  UP
+
+== After ==
+POOL  <sup-prefix>--vks-ns-01-vks-blog-01-vks-blog-01-TCP--6443  ['172.16.0.37:6443']
+POOL  vks-blog-01--<sha1>  ['172.16.0.38:61000', '172.16.0.39:61000']
+VS    <sup-prefix>--vks-ns-01-vks-blog-01  OPER_UP  ['10.0.20.11']  [6443]
+VS    vks-blog-01--<sha1>  OPER_UP  ['10.0.20.13']  [80]
+ROUTE vcf-<sup-prefix>--vks-ns-01-vks-blog-01-0-32  10.0.20.11/32
+ROUTE vcf-vks-blog-01--<sha1>-0-32  10.0.20.13/32
+CA    avi-lb  UP
+
+Only the pool members changed. The NodePortLocal port moved from 61001 to 61000.
+vks-blog-02: its Supervisor VS stayed OPER_UP on 10.0.20.12, and its NSX route and
+VIP allocations did not change.

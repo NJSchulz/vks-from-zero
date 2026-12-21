@@ -1,0 +1,39 @@
+# Post 4. Rolling replacement timelines from the watcher (samples every 30 s, so about +/-30 s).
+# T+ offsets from the apply. Node and pool addresses are shortened to the last octet of 172.16.0.x,
+# matching the post.
+
+== vks-blog-01 (YAML), Steps 3 and 4 ==
+T+0:00   kubectl apply
+T+0:30   TopologyReconciled=False / ClusterUpgrading
+T+1:00   new control-plane Machine (v1.35.8) Provisioning
+T+7:01   new CP node .37 up; Supervisor cp pool: .34:6443, .37:6443
+T+7:32   old CP draining; Cluster Available=False (~1.5 min)
+T+9:11   cp pool: .37:6443 only
+T+9:43   MachineDeployment rollout starts (new worker first)
+T+11:50  avi-lb pool down to one member, .36:61001 (old worker drained)
+T+13:25  avi-lb pool: .36:61001, .38:61000
+T+16:04  worker .39 Running; old .36 deleting; ako-0 rescheduled
+T+17:09  TopologyReconciled=True, RollingOut=False, Available=True
+T+17:40  ako-0 2/2 Running; avi-lb pool: .38:61000, .39:61000
+
+Whole run about 17 minutes. The new control-plane VM waited 4m33s for ImageCacheReady,
+because vks-blog-01 was the first cluster to use the v1.35.8 image.
+
+== vks-blog-02 (Terraform), Steps 5 and 6 ==
+T+0:03   terraform apply complete
+T+0:37   TopologyReconciled=False / ClusterUpgrading
+T+1:09   new CP Machine provisioning (surge)
+T+2:47   Supervisor cp pool: .66:6443, .69:6443
+T+3:50   old CP deleting; Cluster Available=False (~1.5 min)
+T+5:28   cp pool: .69:6443 only; control plane UpToDate
+T+6:01   worker 1 surge
+T+8:10   old worker 1 deleting (worker 2 surge at T+9:14)
+T+11:21  last old worker deleting
+T+11:56  RollingOut=False, all machines on v1.35.8
+T+19:50  AddonsReconciled=True, all 10 PackageInstalls succeeded
+
+Rollout finished at about 12 minutes. The new VM got ImageCacheReady in 6 seconds,
+because vks-blog-01 had already cached the image.
+From about T+4 to T+19, four PackageInstalls (antrea, secretgen-controller, vsphere-pv-csi,
+guest-cluster-auth-service) showed Reconcile failed while new pods on old nodes could not
+pull images from localhost:5000. They went green on their own after the rollout.
